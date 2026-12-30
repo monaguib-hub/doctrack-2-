@@ -463,6 +463,7 @@ export function AssignDocumentModal({
         setIsUploading(false);
         if (error) {
           console.error('Upload Error:', error);
+          showToast(`Attachment upload failed: ${error.message}`, 'error');
           return;
         }
         onSave({
@@ -631,6 +632,7 @@ export function GlobalAssignDocumentModal({
         setIsUploading(false);
         if (error) {
           console.error('Upload Error:', error);
+          showToast(`Attachment upload failed: ${error.message}`, 'error');
           return;
         }
         finalize({ name: file.name, url: fileName });
@@ -798,6 +800,7 @@ export function EditDocumentModal({
       setIsUploading(false);
       if (error) {
         console.error('Upload error:', error);
+        showToast(`Attachment upload failed: ${error.message}`, 'error');
         return;
       }
       onSave({

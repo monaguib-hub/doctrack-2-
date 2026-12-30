@@ -25,9 +25,15 @@ export function getExpiryDetails(expiryDateStr: string): ExpiryInfo {
 
   const today = new Date();
   today.setHours(0, 0, 0, 0); // normalise to start of day
-  const expiryDate = new Date(expiryDateStr);
+  // Dates are stored as YYYY-MM-DD. new Date('YYYY-MM-DD') reads them as UTC midnight,
+  // which in Saudi time (UTC+3) made every document look one day later than it is.
+  // Read them as local dates instead.
+  const ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(expiryDateStr);
+  const expiryDate = ymd
+    ? new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]))
+    : new Date(expiryDateStr);
   const diffTime = expiryDate.getTime() - today.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
 
   if (diffDays < 0) {
     return {

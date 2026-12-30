@@ -19,6 +19,7 @@ import {
   X,
   LogOut,
   Key,
+  AlertTriangle,
 } from 'lucide-react';
 import { Document, DocumentCategory, Employee, Office } from './mockData';
 import { getExpiryDetails } from './utils/expiry';
@@ -187,7 +188,7 @@ export default function App() {
 
   const handleAssignDocument = useCallback(async (data: { title: string; type: string; expiryDate: string; holder: string; department: string; hasAttachment: boolean; attachmentName?: string; attachmentUrl?: string }) => {
     const newDoc = {
-      id: `DOC-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: `DOC-${crypto.randomUUID().replace(/-/g, '').slice(0, 10).toUpperCase()}`,
       title: data.title, type: data.type, holder: data.holder,
       expiry_date: data.expiryDate, department: data.department,
       has_attachment: data.hasAttachment, attachment_name: data.attachmentName, attachment_url: data.attachmentUrl
