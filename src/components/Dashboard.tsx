@@ -338,20 +338,24 @@ export function Dashboard({
                               >
                                 <Eye size={16} />
                               </button>
-                              <button
-                                onClick={() => onEditDocument(doc)}
-                                className="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-all"
-                                title="Quick Edit"
-                              >
-                                <Edit2 size={16} />
-                              </button>
-                              <button
-                                onClick={() => onDeleteDocument(doc)}
-                                className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
-                                title="Archive"
-                              >
-                                <Trash2 size={16} />
-                              </button>
+                              {(canManage || doc.holder === currentUser.name) && (
+                                <button
+                                  onClick={() => onEditDocument(doc)}
+                                  className="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-all"
+                                  title="Quick Edit"
+                                >
+                                  <Edit2 size={16} />
+                                </button>
+                              )}
+                              {canManage && (
+                                <button
+                                  onClick={() => onDeleteDocument(doc)}
+                                  className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                                  title="Archive"
+                                >
+                                  <Trash2 size={16} />
+                                </button>
+                              )}
                             </div>
                           </td>
                         </motion.tr>

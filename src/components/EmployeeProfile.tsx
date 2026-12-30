@@ -39,6 +39,9 @@ export function EmployeeProfile({
   const [activeDoc, setActiveDoc] = useState<Document | null>(null);
 
   const canManage = currentUser.role === 'Admin';
+  // Staff can update the expiry date and attachment of their own documents
+  const isOwnProfile = currentUser.email.toLowerCase() === employee.email.toLowerCase();
+  const canEditDocs = canManage || isOwnProfile;
 
   const employeeDocs = useMemo(() => {
     return documents
@@ -233,7 +236,7 @@ export function EmployeeProfile({
                     </div>
 
                     <div className="flex items-center space-x-2">
-                      {canManage && (
+                      {canEditDocs && (
                         <button
                           onClick={() => handleEditClick(doc)}
                           className="w-8 h-8 flex items-center justify-center bg-white border border-slate-200 text-slate-400 hover:text-blue-600 hover:border-blue-300 rounded-lg transition-all shadow-sm"
